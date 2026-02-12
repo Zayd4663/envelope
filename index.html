@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You | Zayd</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f0f0f;
+            --env-color: #b91d1d;
+            --paper: #fffef2;
+        }
+
+        /* Prevent accidental scrolling on mobile */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        /* The Letter - Fixed to work on mobile browsers */
+        .letter {
+            position: fixed;
+            bottom: 5%;
+            width: 85%;
+            max-width: 400px;
+            height: 0; /* Closed state */
+            background: var(--paper);
+            padding: 0 25px;
+            box-sizing: border-box;
+            border-radius: 12px;
+            z-index: 100;
+            transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+            opacity: 0;
+            overflow-y: auto;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.8);
+            pointer-events: none;
+        }
+
+        /* Mobile Open State: Ensures it sits nicely below the top notch */
+        .open-letter {
+            opacity: 1;
+            pointer-events: all;
+            height: 75vh; 
+            padding: 30px 25px;
+            transform: translateY(-20px);
+        }
+
+        .letter h2 {
+            font-family: 'Great Vibes', cursive;
+            color: #7f1d1d;
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        .letter p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 19px;
+            line-height: 1.5;
+            color: #222;
+        }
+
+        /* Envelope Styling */
+        .envelope-wrapper {
+            position: relative;
+            width: 260px;
+            height: 170px;
+            background: #7f1d1d;
+            margin-bottom: 60px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 130px solid transparent;
+            border-right: 130px solid transparent;
+            border-top: 90px solid var(--env-color);
+            transition: 0.4s;
+            transform-origin: top;
+            z-index: 20;
+        }
+
+        .open-flap { transform: rotateX(180deg); }
+
+        .hint {
+            color: white;
+            opacity: 0.5;
+            margin-bottom: 20px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: sans-serif;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            animation: rise 3s ease-out forwards;
+            z-index: 200;
+            font-size: 20px;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="alag_aasmaan.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="letter" id="theLetter">
+        <h2>My love,</h2>
+        <p>I don’t know if a single letter can hold everything I feel for you, but today feels like the right day to try. You walked into my life so randomly, and yet somehow changed everything so effortlessly.</p>
+        <p>The ordinary days became fun, laughing became easier, and even silence started to feel comfortable when it was with you. You have this way of making the world slow down like pausing time just to make me feel lucky.</p>
+        <p>I love the little things about you the most. The way you listen, not just to my words but my intentions. The way you remember the details I tell you, the way your smile fixes days I thought were impossible to fix.</p>
+        <p>You are not just someone I love, you are where I feel understood, safe, and at home. If I could promise you only one thing, it would be this: I will keep showing up. I will keep supporting you, laughing with you, and standing beside you, not just on the easy days, but especially on the hard ones.</p>
+        <p style="text-align: right; font-family: 'Great Vibes'; font-size: 26px; color: #7f1d1d;">
+            Yours with love, Zayd
+        </p>
+    </div>
+
+    <div class="envelope-wrapper" onclick="openAll()">
+        <div class="flap" id="theFlap"></div>
+    </div>
+    
+    <div class="hint">Tap to open</div>
+
+    <script>
+        function openAll() {
+            const flap = document.getElementById('theFlap');
+            const letter = document.getElementById('theLetter');
+            const music = document.getElementById('bgMusic');
+
+            flap.classList.add('open-flap');
+            
+            setTimeout(() => {
+                letter.classList.add('open-letter');
+                music.play().catch(e => console.log("Music interaction required"));
+                spawnHearts();
+            }, 300);
+        }
+
+        function spawnHearts() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.bottom = '20px';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 200);
+            }
+        }
+    </script>
+</body>
+</html>
